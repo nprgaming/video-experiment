@@ -1,0 +1,56 @@
+<!-- Language: HTML -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video to Data URI Converter</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: auto; }
+        video { max-width: 100%; margin-top: 20px; }
+        textarea { width: 100%; height: 150px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Upload Video and Convert to Data URI</h1>
+        <input type="file" id="videoFile" accept="video/mp4,video/*">
+        <button id="convertBtn">Convert to Data URI</button>
+
+        <video id="videoPreview" controls></video>
+        <textarea id="dataUriOutput" placeholder="Your Data URI will appear here"></textarea>
+    </div>
+
+    <script>
+        const videoFileInput = document.getElementById('videoFile');
+        const convertBtn = document.getElementById('convertBtn');
+        const videoPreview = document.getElementById('videoPreview');
+        const dataUriOutput = document.getElementById('dataUriOutput');
+
+        // Convert video to Data URI when button is clicked
+        convertBtn.addEventListener('click', () => {
+            const file = videoFileInput.files[0];
+            if (!file) {
+                alert('Please select a video file first.');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            // Load file as Data URL
+            reader.onload = function(e) {
+                const dataUri = e.target.result; // data:video/mp4;base64,...
+                videoPreview.src = dataUri;      // Show video preview
+                dataUriOutput.value = dataUri;   // Show Data URI text
+            };
+
+            reader.onerror = function() {
+                alert('Failed to read file');
+            };
+
+            reader.readAsDataURL(file); // Converts file to data URI
+        });
+    </script>
+</body>
+</html>
